@@ -1,0 +1,21 @@
+make: Entering directory '/mnt/data/lab2/part2-asan'
+=== bug1
+average = 30.00
+
+=== bug2
+OPERATING SYSTEMS
+
+=== bug3
+1 2 3 4 5 
+
+=== bug4
+4 7 1 
+
+=== bug5
+Ivan 90
+Ivan 75
+
+=== bug6
+1 4 9 16 25 
+
+make: Leaving directory '/mnt/data/lab2/part2-asan'

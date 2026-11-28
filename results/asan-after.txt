@@ -1,0 +1,31 @@
+=== bug1
+==65==LeakSanitizer has encountered a fatal error.
+==65==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==65==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+=== bug2
+==67==LeakSanitizer has encountered a fatal error.
+==67==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==67==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+=== bug3
+==69==LeakSanitizer has encountered a fatal error.
+==69==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==69==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+=== bug4
+==71==LeakSanitizer has encountered a fatal error.
+==71==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==71==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+=== bug5
+==73==LeakSanitizer has encountered a fatal error.
+==73==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==73==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+=== bug6
+==75==LeakSanitizer has encountered a fatal error.
+==75==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==75==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+make: *** [Makefile:17: run] Error 1

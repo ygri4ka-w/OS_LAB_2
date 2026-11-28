@@ -1,0 +1,10 @@
+/hello
+/part1-maps/maps
+/part2-asan/bug[1-6]
+/part2-asan/bug[1-6]-plain
+/part4-pagefaults/pagefaults
+/part4-pagefaults/pagefaults_populate
+/part5-mmap/mmap_read
+/bonus-access/access
+/core
+/core.*

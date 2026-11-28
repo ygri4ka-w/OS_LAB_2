@@ -1,0 +1,7 @@
+pages: 4096, page size: 4096 B, region: 16384 KiB
+
+mmap                       faults:      +1   RSS:     700 KiB (+4 KiB)
+read every page            faults:   +4097   RSS:     704 KiB (+4 KiB)
+first write to every page  faults:   +4096   RSS:   17088 KiB (+16384 KiB)
+second write               faults:      +0   RSS:   17088 KiB (+0 KiB)
+write after MADV_DONTNEED  faults:   +4096   RSS:   17088 KiB (+0 KiB)

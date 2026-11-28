@@ -1,0 +1,13 @@
+gcc -std=c11 -Wall -Wextra -g -O0 part1-maps/maps.c -o part1-maps/maps
+gcc -std=c11 -Wall -Wextra -g -O0 part4-pagefaults/pagefaults.c -o part4-pagefaults/pagefaults
+gcc -std=c11 -Wall -Wextra -g -O0 part5-mmap/mmap_read.c -o part5-mmap/mmap_read
+gcc -std=c11 -Wall -Wextra -g -O0 -O2 bonus-access/access.c -o bonus-access/access
+make -C part2-asan
+make[1]: Entering directory '/mnt/data/lab2/part2-asan'
+gcc -std=c11 -Wall -Wextra -g -O0 -fsanitize=address -fno-omit-frame-pointer bug1.c -o bug1
+gcc -std=c11 -Wall -Wextra -g -O0 -fsanitize=address -fno-omit-frame-pointer bug2.c -o bug2
+gcc -std=c11 -Wall -Wextra -g -O0 -fsanitize=address -fno-omit-frame-pointer bug3.c -o bug3
+gcc -std=c11 -Wall -Wextra -g -O0 -fsanitize=address -fno-omit-frame-pointer bug4.c -o bug4
+gcc -std=c11 -Wall -Wextra -g -O0 -fsanitize=address -fno-omit-frame-pointer bug5.c -o bug5
+gcc -std=c11 -Wall -Wextra -g -O0 -fsanitize=address -fno-omit-frame-pointer bug6.c -o bug6
+make[1]: Leaving directory '/mnt/data/lab2/part2-asan'

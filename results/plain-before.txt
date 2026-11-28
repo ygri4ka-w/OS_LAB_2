@@ -1,0 +1,35 @@
+gcc -std=c11 -Wall -Wextra -g -O0 bug1.c -o bug1-plain
+gcc -std=c11 -Wall -Wextra -g -O0 bug2.c -o bug2-plain
+gcc -std=c11 -Wall -Wextra -g -O0 bug3.c -o bug3-plain
+bug3.c: In function ‘free_list’:
+bug3.c:23:52: warning: pointer ‘cur’ used after ‘free’ [-Wuse-after-free]
+   23 |     for (struct node *cur = head; cur != NULL; cur = cur->next)
+      |                                                ~~~~^~~~~~~~~~~
+bug3.c:24:9: note: call to ‘free’ here
+   24 |         free(cur);
+      |         ^~~~~~~~~
+gcc -std=c11 -Wall -Wextra -g -O0 bug4.c -o bug4-plain
+gcc -std=c11 -Wall -Wextra -g -O0 bug5.c -o bug5-plain
+gcc -std=c11 -Wall -Wextra -g -O0 bug6.c -o bug6-plain
+=== bug1
+average = 30.00
+exit=0
+=== bug2
+OPERATING SYSTEMS
+exit=0
+=== bug3
+1 2 3 4 5 
+/bin/bash: line 1:    82 Segmentation fault      stdbuf -o0 ./bug$n-plain
+exit=139
+=== bug4
+4 7 1 
+exit=0
+=== bug5
+Ivan 90
+Ivan 75
+free(): double free detected in tcache 2
+/bin/bash: line 1:    84 Aborted                 stdbuf -o0 ./bug$n-plain
+exit=134
+=== bug6
+0 1 4 9 16 
+exit=0

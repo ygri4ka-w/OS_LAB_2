@@ -1,0 +1,3 @@
+seq        64 MiB  0.141 s  2.10 ns/access  major faults: 0  (sum 1130315200331776)
+stride     64 MiB  0.474 s  7.07 ns/access  major faults: 0  (sum 1130315200331776)
+rand       64 MiB  0.956 s  14.25 ns/access  major faults: 0  (sum 1130315200331776)

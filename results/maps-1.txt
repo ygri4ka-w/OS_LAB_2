@@ -1,0 +1,35 @@
+pid                 = 125
+main (code)         = 0x565354a13293
+global_initialized  = 0x565354a16068
+global_uninitialized = 0x565354a1607c
+literal             = 0x565354a14046
+local               = 0x7ffe76f14c94
+small               = 0x565358e5f2a0
+big                 = 0x7f6c65b9c010
+
+--- /proc/self/maps ---
+565354a12000-565354a13000 r--p 00000000 00:22 155                        /mnt/data/lab2/part1-maps/maps
+565354a13000-565354a14000 r-xp 00001000 00:22 155                        /mnt/data/lab2/part1-maps/maps
+565354a14000-565354a15000 r--p 00002000 00:22 155                        /mnt/data/lab2/part1-maps/maps
+565354a15000-565354a16000 r--p 00002000 00:22 155                        /mnt/data/lab2/part1-maps/maps
+565354a16000-565354a17000 rw-p 00003000 00:22 155                        /mnt/data/lab2/part1-maps/maps
+565358e5f000-565358e80000 rw-p 00000000 00:00 0                          [heap]
+7f6c65b9c000-7f6c65fa0000 rw-p 00000000 00:00 0 
+7f6c65fa0000-7f6c65fc8000 r--p 00000000 00:1b 9223372036855295338        /usr/lib/x86_64-linux-gnu/libc.so.6
+7f6c65fc8000-7f6c6612b000 r-xp 00028000 00:1b 9223372036855295338        /usr/lib/x86_64-linux-gnu/libc.so.6
+7f6c6612b000-7f6c66181000 r--p 0018b000 00:1b 9223372036855295338        /usr/lib/x86_64-linux-gnu/libc.so.6
+7f6c66181000-7f6c66185000 r--p 001e0000 00:1b 9223372036855295338        /usr/lib/x86_64-linux-gnu/libc.so.6
+7f6c66185000-7f6c66187000 rw-p 001e4000 00:1b 9223372036855295338        /usr/lib/x86_64-linux-gnu/libc.so.6
+7f6c66187000-7f6c66194000 rw-p 00000000 00:00 0 
+7f6c661b7000-7f6c661b9000 rw-p 00000000 00:00 0 
+7f6c661b9000-7f6c661bd000 r--p 00000000 00:00 0                          [vvar]
+7f6c661bd000-7f6c661bf000 r--p 00000000 00:00 0                          [vvar_vclock]
+7f6c661bf000-7f6c661c1000 r-xp 00000000 00:00 0                          [vdso]
+7f6c661c1000-7f6c661c2000 r--p 00000000 00:1b 9223372036855293812        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f6c661c2000-7f6c661ea000 r-xp 00001000 00:1b 9223372036855293812        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f6c661ea000-7f6c661f5000 r--p 00029000 00:1b 9223372036855293812        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f6c661f5000-7f6c661f7000 r--p 00034000 00:1b 9223372036855293812        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f6c661f7000-7f6c661f8000 rw-p 00036000 00:1b 9223372036855293812        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f6c661f8000-7f6c661f9000 rw-p 00000000 00:00 0 
+7ffe76ef6000-7ffe76f18000 rw-p 00000000 00:00 0                          [stack]
+local_in_nested     = 0x7ffe76f14c7c

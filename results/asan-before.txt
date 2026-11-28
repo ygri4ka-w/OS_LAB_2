@@ -1,0 +1,255 @@
+gcc -std=c11 -Wall -Wextra -g -O0 -fsanitize=address -fno-omit-frame-pointer bug1.c -o bug1
+gcc -std=c11 -Wall -Wextra -g -O0 -fsanitize=address -fno-omit-frame-pointer bug2.c -o bug2
+gcc -std=c11 -Wall -Wextra -g -O0 -fsanitize=address -fno-omit-frame-pointer bug3.c -o bug3
+bug3.c: In function ‘free_list’:
+bug3.c:23:52: warning: pointer ‘cur’ used after ‘free’ [-Wuse-after-free]
+   23 |     for (struct node *cur = head; cur != NULL; cur = cur->next)
+      |                                                ~~~~^~~~~~~~~~~
+bug3.c:24:9: note: call to ‘free’ here
+   24 |         free(cur);
+      |         ^~~~~~~~~
+gcc -std=c11 -Wall -Wextra -g -O0 -fsanitize=address -fno-omit-frame-pointer bug4.c -o bug4
+gcc -std=c11 -Wall -Wextra -g -O0 -fsanitize=address -fno-omit-frame-pointer bug5.c -o bug5
+gcc -std=c11 -Wall -Wextra -g -O0 -fsanitize=address -fno-omit-frame-pointer bug6.c -o bug6
+=== bug1
+=================================================================
+==41==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000000054 at pc 0x55625e299225 bp 0x7ffc845c7b50 sp 0x7ffc845c7b48
+READ of size 4 at 0x503000000054 thread T0
+    #0 0x55625e299224 in average /mnt/data/lab2/part2-asan/bug1.c:9
+    #1 0x55625e29930b in main /mnt/data/lab2/part2-asan/bug1.c:22
+    #2 0x7f7dfd237ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #3 0x7f7dfd237d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #4 0x55625e2990f0 in _start (/mnt/data/lab2/part2-asan/bug1+0x10f0) (BuildId: dd46515ae50acf7ccb55df164c79629804154eee)
+
+0x503000000054 is located 0 bytes after 20-byte region [0x503000000040,0x503000000054)
+allocated by thread T0 here:
+    #0 0x7f7dfd4f6c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x55625e299271 in main /mnt/data/lab2/part2-asan/bug1.c:16
+    #2 0x7f7dfd237ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /mnt/data/lab2/part2-asan/bug1.c:9 in average
+Shadow bytes around the buggy address:
+  0x502ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x503000000000: fa fa 00 00 00 fa fa fa 00 00[04]fa fa fa fa fa
+  0x503000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==41==ABORTING
+
+=== bug2
+=================================================================
+==42==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000000051 at pc 0x7f2f4b080681 bp 0x7ffc2c1137e0 sp 0x7ffc2c112fa0
+WRITE of size 18 at 0x503000000051 thread T0
+    #0 0x7f2f4b080680 in strcpy ../../../../src/libsanitizer/asan/asan_interceptors.cpp:563
+    #1 0x558c61ae4230 in duplicate_upper /mnt/data/lab2/part2-asan/bug2.c:13
+    #2 0x558c61ae4330 in main /mnt/data/lab2/part2-asan/bug2.c:22
+    #3 0x7f2f4ae13ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #4 0x7f2f4ae13d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #5 0x558c61ae4120 in _start (/mnt/data/lab2/part2-asan/bug2+0x1120) (BuildId: 6ad4636d0c76bea56057663ad478688605d212d3)
+
+0x503000000051 is located 0 bytes after 17-byte region [0x503000000040,0x503000000051)
+allocated by thread T0 here:
+    #0 0x7f2f4b0d2c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x558c61ae4208 in duplicate_upper /mnt/data/lab2/part2-asan/bug2.c:10
+    #2 0x558c61ae4330 in main /mnt/data/lab2/part2-asan/bug2.c:22
+    #3 0x7f2f4ae13ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/asan/asan_interceptors.cpp:563 in strcpy
+Shadow bytes around the buggy address:
+  0x502ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x503000000000: fa fa 00 00 00 fa fa fa 00 00[01]fa fa fa fa fa
+  0x503000000080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==42==ABORTING
+
+=== bug3
+=================================================================
+==43==ERROR: AddressSanitizer: heap-use-after-free on address 0x502000000098 at pc 0x56215fa0d2f2 bp 0x7ffffbc870c0 sp 0x7ffffbc870b8
+READ of size 8 at 0x502000000098 thread T0
+    #0 0x56215fa0d2f1 in free_list /mnt/data/lab2/part2-asan/bug3.c:23
+    #1 0x56215fa0d3e7 in main /mnt/data/lab2/part2-asan/bug3.c:37
+    #2 0x7fa4375e7ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #3 0x7fa4375e7d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #4 0x56215fa0d140 in _start (/mnt/data/lab2/part2-asan/bug3+0x1140) (BuildId: f12c8c859e003fc5280e12e8e7d5644dc26a7768)
+
+0x502000000098 is located 8 bytes inside of 16-byte region [0x502000000090,0x5020000000a0)
+freed by thread T0 here:
+    #0 0x7fa4378a58f8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x56215fa0d2cc in free_list /mnt/data/lab2/part2-asan/bug3.c:24
+    #2 0x56215fa0d3e7 in main /mnt/data/lab2/part2-asan/bug3.c:37
+    #3 0x7fa4375e7ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+
+previously allocated by thread T0 here:
+    #0 0x7fa4378a6c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x56215fa0d221 in push_front /mnt/data/lab2/part2-asan/bug3.c:13
+    #2 0x56215fa0d332 in main /mnt/data/lab2/part2-asan/bug3.c:31
+    #3 0x7fa4375e7ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /mnt/data/lab2/part2-asan/bug3.c:23 in free_list
+Shadow bytes around the buggy address:
+  0x501ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502000000000: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+=>0x502000000080: fa fa fd[fd]fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==43==ABORTING
+
+=== bug4
+==44==LeakSanitizer has encountered a fatal error.
+==44==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==44==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+=== bug5
+=================================================================
+==46==ERROR: AddressSanitizer: attempting double-free on 0x502000000010 in thread T0:
+    #0 0x7fe2c92748f8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x563a8e34f387 in student_free /mnt/data/lab2/part2-asan/bug5.c:25
+    #2 0x563a8e34f5b1 in main /mnt/data/lab2/part2-asan/bug5.c:38
+    #3 0x7fe2c8fb6ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #4 0x7fe2c8fb6d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #5 0x563a8e34f170 in _start (/mnt/data/lab2/part2-asan/bug5+0x1170) (BuildId: 960332afacc58a83739f86260b9b48427e510b01)
+
+0x502000000010 is located 0 bytes inside of 5-byte region [0x502000000010,0x502000000015)
+freed by thread T0 here:
+    #0 0x7fe2c92748f8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x563a8e34f387 in student_free /mnt/data/lab2/part2-asan/bug5.c:25
+    #2 0x563a8e34f5a5 in main /mnt/data/lab2/part2-asan/bug5.c:37
+    #3 0x7fe2c8fb6ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+
+previously allocated by thread T0 here:
+    #0 0x7fe2c9275c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x563a8e34f2c9 in student_make /mnt/data/lab2/part2-asan/bug5.c:15
+    #2 0x563a8e34f441 in main /mnt/data/lab2/part2-asan/bug5.c:30
+    #3 0x7fe2c8fb6ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+
+SUMMARY: AddressSanitizer: double-free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52 in free
+==46==ABORTING
+
+=== bug6
+=================================================================
+==47==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f224cc00034 at pc 0x563e176cb226 bp 0x7ffd034fffa0 sp 0x7ffd034fff98
+WRITE of size 4 at 0x7f224cc00034 thread T0
+    #0 0x563e176cb225 in fill_squares /mnt/data/lab2/part2-asan/bug6.c:8
+    #1 0x563e176cb2c8 in main /mnt/data/lab2/part2-asan/bug6.c:14
+    #2 0x7f224edf9ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #3 0x7f224edf9d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #4 0x563e176cb0f0 in _start (/mnt/data/lab2/part2-asan/bug6+0x10f0) (BuildId: 69fa720fc8c5afc6219602c908164ef500688d30)
+
+Address 0x7f224cc00034 is located in stack of thread T0 at offset 52 in frame
+    #0 0x563e176cb247 in main /mnt/data/lab2/part2-asan/bug6.c:12
+
+  This frame has 1 object(s):
+    [32, 52) 'squares' (line 13) <== Memory access at offset 52 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /mnt/data/lab2/part2-asan/bug6.c:8 in fill_squares
+Shadow bytes around the buggy address:
+  0x7f224cbffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f224cbffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f224cbffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f224cbfff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f224cbfff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7f224cc00000: f1 f1 f1 f1 00 00[04]f3 f3 f3 f3 f3 00 00 00 00
+  0x7f224cc00080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f224cc00100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f224cc00180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f224cc00200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f224cc00280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==47==ABORTING
+
+make: *** [Makefile:17: run] Error 1

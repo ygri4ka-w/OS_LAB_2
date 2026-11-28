@@ -1,0 +1,7 @@
+file: /home/agent/numbers-lab2.txt, 6888896 bytes, 1682 pages
+
+7f87d0143000-7f87d07d5000 r--p 00000000 00:29 11                         /home/agent/numbers-lab2.txt
+
+counting lines         minor faults:   +106   major faults:     +0
+
+lines: 1000000

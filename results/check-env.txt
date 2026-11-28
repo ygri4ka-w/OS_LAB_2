@@ -1,0 +1,9 @@
+ok      gcc
+ok      make
+ok      strace
+ok      setarch
+MISSING /usr/bin/time  ->  sudo apt install time
+ok      /proc/self/maps
+ok      AddressSanitizer
+page size: 4096, kernel: 6.18.57, arch: x86_64
+Є проблеми, див. вище.

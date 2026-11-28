@@ -1,0 +1,8 @@
+pages: 4096, page size: 4096 B, region: 16384 KiB
+
+mmap                       faults:      +1   RSS:     704 KiB (+4 KiB)
+read every page            faults:   +4097   RSS:     708 KiB (+4 KiB)
+first write to every page  faults:   +4096   RSS:   17092 KiB (+16384 KiB)
+second write               faults:      +0   RSS:   17092 KiB (+0 KiB)
+write after MADV_DONTNEED  faults:   +4096   RSS:   17092 KiB (+0 KiB)
+Maximum resident set size (KiB), wait4: 17008
